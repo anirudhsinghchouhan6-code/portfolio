@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anirudh Singh Chauhan - AI Prompt Writer & Content Creator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f5f5f5;
+            --color-text-primary: #1a1a1a;
+            --color-text-secondary: #666666;
+            --color-info: #3b82f6;
+            --color-info-light: #e0f2fe;
+            --color-border: #e0e0e0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg-primary: #1a1a1a;
+                --color-bg-secondary: #2a2a2a;
+                --color-text-primary: #ffffff;
+                --color-text-secondary: #aaaaaa;
+                --color-info: #60a5fa;
+                --color-info-light: #1e3a8a;
+                --color-border: #404040;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            transition: all 0.2s;
+        }
+
+        .nav-btn.active {
+            background-color: var(--color-info-light);
+            color: var(--color-info);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--color-bg-primary);
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero {
+            padding: 60px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
+        }
+
+        .hero-emoji {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background-color: var(--color-info);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 32px 24px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 28px 0 12px;
+        }
+
+        .skill-item {
+            margin-bottom: 16px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background-color: var(--color-bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background-color: var(--color-info);
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            background: transparent;
+            color: var(--color-text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .category-btn.active {
+            border-color: var(--color-info);
+            background-color: var(--color-info-light);
+            color: var(--color-info);
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .project-card {
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .project-card:hover {
+            border-color: var(--color-info);
+            background-color: var(--color-bg-primary);
+            transform: translateY(-2px);
+        }
+
+        .project-emoji {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .project-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 4px 8px;
+            background-color: var(--color-info-light);
+            color: var(--color-info);
+            border-radius: 6px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .contact-icon {
+            font-size: 20px;
+            color: var(--color-info);
+            min-width: 20px;
+        }
+
+        .contact-info p {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .contact-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 14px 20px;
+            margin-top: 16px;
+        }
+
+        footer {
+            border-top: 1px solid var(--color-border);
+            padding: 24px;
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-size: 12px;
+        }
+
+        .section-content p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-text-secondary);
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <button class="nav-btn active" onclick="showSection('home')">
+            <i class="ti ti-home"></i> Home
+        </button>
+        <button class="nav-btn" onclick="showSection('about')">
+            <i class="ti ti-user"></i> About
+        </button>
+        <button class="nav-btn" onclick="showSection('work')">
+            <i class="ti ti-folder"></i> Work
+        </button>
+        <button class="nav-btn" onclick="showSection('contact')">
+            <i class="ti ti-mail"></i> Contact
+        </button>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="hero">
+            <div class="hero-emoji">✍️</div>
+            <h1>Hi, I'm Anirudh</h1>
+            <p>AI Prompt Writer | Content Writer | Creative Copywriter</p>
+            <button class="btn-primary" onclick="showSection('work')">View my portfolio →</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-content">
+            <h2>About me</h2>
+            <p>I'm a creative and detail-oriented AI Prompt Writer and Content Writer with hands-on freelance experience crafting clear, engaging prompts and copy for AI-driven projects. I specialize in understanding topics, audiences, and goals, then translating them into well-structured, visually descriptive content. I'm skilled at working with AI tools to produce high-quality, story-based outputs including animated video prompts, marketing copy, and SEO content.</p>
+            
+            <h3>Core Expertise</h3>
+            <div id="skills-container"></div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work">
+        <h2>Selected work</h2>
+        <div class="category-filter" id="categories"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Let's work together</h2>
+        <p class="section-content" style="margin-bottom: 28px;">I'm always excited to discuss new projects and opportunities. Feel free to reach out!</p>
+        
+        <div id="contact-items"></div>
+        
+        <button class="btn-primary btn-full">Get in touch</button>
+    </section>
+
+    <footer>
+        <p>© 2024 Anirudh Singh Chauhan. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const skills = [
+            { skill: 'AI Prompt Engineering', level: 92 },
+            { skill: 'Content Writing & Copywriting', level: 90 },
+            { skill: 'Storytelling & Narrative Design', level: 88 },
+            { skill: 'Video Prompt Writing', level: 85 },
+            { skill: 'SEO Content Optimization', level: 84 },
+            { skill: 'Creative Direction', level: 86 },
+        ];
+
+        const projects = [
+            { id: 1, title: 'AI Video Prompt Suite', category: 'prompt', description: 'Created detailed prompts for Runway, Pika Labs, and Kling AI for cinematic video generation', image: '🎬' },
+            { id: 2, title: 'SaaS Marketing Campaign', category: 'content', description: 'Crafted SEO-optimized landing page copy and email sequences for B2B startup', image: '📧' },
+            { id: 3, title: 'Animated Explainer Prompts', category: 'prompt', description: 'Designed visual narrative prompts for AI animation tools producing 3D motion content', image: '✨' },
+            { id: 4, title: 'E-commerce Product Copy', category: 'content', description: 'Wrote compelling product descriptions and CTAs that increased conversion rates by 45%', image: '🛍️' },
+            { id: 5, title: 'AI Image Prompt Collection', category: 'prompt', description: 'Engineered 200+ prompts for text-to-image generation with detailed scene planning', image: '🎨' },
+            { id: 6, title: 'Blog Content Series', category: 'content', description: 'Created 30+ SEO-optimized blog posts covering AI tools, prompt engineering, and digital trends', image: '📝' },
+        ];
+
+        const contacts = [
+            { icon: 'ti-mail', label: 'Email', value: 'anirudhsingh795222@gmail.com' },
+            { icon: 'ti-phone', label: 'Phone', value: '+91 9575086801' },
+            { icon: 'ti-map-pin', label: 'Location', value: 'Vadodara, Gujarat' }
+        ];
+
+        let selectedCategory = 'all';
+
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const sectionMap = {
+                'home': 0,
+                'about': 1,
+                'work': 2,
+                'contact': 3
+            };
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            if (sectionMap[sectionId] !== undefined) {
+                buttons[sectionMap[sectionId]].classList.add('active');
+            }
+
+            if (sectionId === 'about') renderSkills();
+            if (sectionId === 'work') renderProjects();
+            if (sectionId === 'contact') renderContact();
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = skills.map(item => `
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>${item.skill}</span>
+                        <span>${item.level}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: ${item.level}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProjects() {
+            const categories = document.getElementById('categories');
+            categories.innerHTML = ['all', 'prompt', 'content'].map(cat => `
+                <button class="category-btn ${cat === 'all' ? 'active' : ''}" onclick="filterProjects('${cat}')">
+                    ${cat === 'all' ? 'All' : cat === 'prompt' ? 'Prompts' : 'Content'}
+                </button>
+            `).join('');
+
+            filterProjects('all');
+        }
+
+        function filterProjects(category) {
+            selectedCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.category-btn');
+            const categoryMap = ['all', 'prompt', 'content'];
+            const index = categoryMap.indexOf(category);
+            if (index !== -1) {
+                buttons[index].classList.add('active');
+            }
+
+            const filtered = category === 'all' ? projects : projects.filter(p => p.category === category);
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = filtered.map(project => `
+                <div class="project-card">
+                    <div class="project-emoji">${project.image}</div>
+                    <h4 class="project-title">${project.title}</h4>
+                    <p class="project-desc">${project.description}</p>
+                    <span class="project-badge">${project.category === 'prompt' ? 'Prompt Writing' : 'Content Writing'}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderContact() {
+            const container = document.getElementById('contact-items');
+            container.innerHTML = contacts.map(item => `
+                <div class="contact-item">
+                    <i class="ti ${item.icon} contact-icon"></i>
+                    <div class="contact-info">
+                        <p class="contact-label">${item.label}</p>
+                        <p class="contact-value">${item.value}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
