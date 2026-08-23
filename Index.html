@@ -44,7 +44,6 @@
         nav {
             background-color: var(--color-bg-secondary);
             border-bottom: 1px solid var(--color-border);
-            padding: 12px 0;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -79,6 +78,7 @@
         section {
             display: none;
             animation: fadeIn 0.3s ease-in;
+            padding: 32px 24px;
         }
 
         section.active {
@@ -129,10 +129,6 @@
         .btn-primary:hover {
             opacity: 0.9;
             transform: translateY(-2px);
-        }
-
-        section {
-            padding: 32px 24px;
         }
 
         h2 {
@@ -383,25 +379,30 @@
             { icon: 'ti-map-pin', label: 'Location', value: 'Vadodara, Gujarat' }
         ];
 
+        const SECTIONS = ['home', 'about', 'work', 'contact'];
+        const CATEGORIES = ['all', 'prompt', 'content'];
+        const CATEGORY_LABELS = { all: 'All', prompt: 'Prompts', content: 'Content' };
+        const CATEGORY_BADGES = { prompt: 'Prompt Writing', content: 'Content Writing' };
+
         let selectedCategory = 'all';
+
+        function setActiveByIndex(selector, index) {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => el.classList.remove('active'));
+            if (index !== -1 && elements[index]) {
+                elements[index].classList.add('active');
+            }
+        }
+
+        function renderList(containerId, items, template) {
+            document.getElementById(containerId).innerHTML = items.map(template).join('');
+        }
 
         function showSection(sectionId) {
             document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
 
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            
-            const sectionMap = {
-                'home': 0,
-                'about': 1,
-                'work': 2,
-                'contact': 3
-            };
-            
-            const buttons = document.querySelectorAll('.nav-btn');
-            if (sectionMap[sectionId] !== undefined) {
-                buttons[sectionMap[sectionId]].classList.add('active');
-            }
+            setActiveByIndex('.nav-btn', SECTIONS.indexOf(sectionId));
 
             if (sectionId === 'about') renderSkills();
             if (sectionId === 'work') renderProjects();
@@ -409,8 +410,7 @@
         }
 
         function renderSkills() {
-            const container = document.getElementById('skills-container');
-            container.innerHTML = skills.map(item => `
+            renderList('skills-container', skills, item => `
                 <div class="skill-item">
                     <div class="skill-header">
                         <span>${item.skill}</span>
@@ -420,46 +420,36 @@
                         <div class="skill-fill" style="width: ${item.level}%"></div>
                     </div>
                 </div>
-            `).join('');
+            `);
         }
 
         function renderProjects() {
-            const categories = document.getElementById('categories');
-            categories.innerHTML = ['all', 'prompt', 'content'].map(cat => `
+            renderList('categories', CATEGORIES, cat => `
                 <button class="category-btn ${cat === 'all' ? 'active' : ''}" onclick="filterProjects('${cat}')">
-                    ${cat === 'all' ? 'All' : cat === 'prompt' ? 'Prompts' : 'Content'}
+                    ${CATEGORY_LABELS[cat]}
                 </button>
-            `).join('');
+            `);
 
             filterProjects('all');
         }
 
         function filterProjects(category) {
             selectedCategory = category;
-            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-            
-            const buttons = document.querySelectorAll('.category-btn');
-            const categoryMap = ['all', 'prompt', 'content'];
-            const index = categoryMap.indexOf(category);
-            if (index !== -1) {
-                buttons[index].classList.add('active');
-            }
+            setActiveByIndex('.category-btn', CATEGORIES.indexOf(category));
 
             const filtered = category === 'all' ? projects : projects.filter(p => p.category === category);
-            const grid = document.getElementById('projects-grid');
-            grid.innerHTML = filtered.map(project => `
+            renderList('projects-grid', filtered, project => `
                 <div class="project-card">
                     <div class="project-emoji">${project.image}</div>
                     <h4 class="project-title">${project.title}</h4>
                     <p class="project-desc">${project.description}</p>
-                    <span class="project-badge">${project.category === 'prompt' ? 'Prompt Writing' : 'Content Writing'}</span>
+                    <span class="project-badge">${CATEGORY_BADGES[project.category]}</span>
                 </div>
-            `).join('');
+            `);
         }
 
         function renderContact() {
-            const container = document.getElementById('contact-items');
-            container.innerHTML = contacts.map(item => `
+            renderList('contact-items', contacts, item => `
                 <div class="contact-item">
                     <i class="ti ${item.icon} contact-icon"></i>
                     <div class="contact-info">
@@ -467,7 +457,7 @@
                         <p class="contact-value">${item.value}</p>
                     </div>
                 </div>
-            `).join('');
+            `);
         }
     </script>
 </body>
