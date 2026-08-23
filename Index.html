@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anirudh Singh Chauhan - AI Prompt Writer & Content Creator</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+    <script>
+        // Defined before any subresource so early load failures are never silent.
+        // Replaced by the full implementation once the page script runs.
+        window.showErrorBanner = function (context, error) {
+            console.error(`[portfolio] ${context}:`, error);
+        };
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css"
+          onerror="window.showErrorBanner('icon stylesheet', new Error('Failed to load Tabler icons stylesheet'))">
     <style>
         * {
             margin: 0;
@@ -298,20 +306,36 @@
             color: var(--color-text-secondary);
             margin-bottom: 24px;
         }
+
+        #error-banner {
+            display: none;
+            padding: 12px 16px;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-bottom: 1px solid #fca5a5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        #error-banner.visible {
+            display: block;
+        }
     </style>
 </head>
 <body>
+    <div id="error-banner" role="alert" aria-live="assertive"></div>
+
     <nav>
-        <button class="nav-btn active" onclick="showSection('home')">
+        <button class="nav-btn active" data-section="home" onclick="showSection('home')">
             <i class="ti ti-home"></i> Home
         </button>
-        <button class="nav-btn" onclick="showSection('about')">
+        <button class="nav-btn" data-section="about" onclick="showSection('about')">
             <i class="ti ti-user"></i> About
         </button>
-        <button class="nav-btn" onclick="showSection('work')">
+        <button class="nav-btn" data-section="work" onclick="showSection('work')">
             <i class="ti ti-folder"></i> Work
         </button>
-        <button class="nav-btn" onclick="showSection('contact')">
+        <button class="nav-btn" data-section="contact" onclick="showSection('contact')">
             <i class="ti ti-mail"></i> Contact
         </button>
     </nav>
@@ -351,7 +375,7 @@
         
         <div id="contact-items"></div>
         
-        <button class="btn-primary btn-full">Get in touch</button>
+        <button class="btn-primary btn-full" onclick="openMailClient()">Get in touch</button>
     </section>
 
     <footer>
@@ -359,6 +383,34 @@
     </footer>
 
     <script>
+        function showErrorBanner(context, error) {
+            const message = error instanceof Error ? error.message : String(error);
+            console.error(`[portfolio] ${context}: ${message}`, error);
+
+            const banner = document.getElementById('error-banner');
+            if (banner) {
+                banner.textContent = `Something went wrong (${context}). Please reload the page.`;
+                banner.classList.add('visible');
+            }
+        }
+        window.showErrorBanner = showErrorBanner;
+
+        window.addEventListener('error', event => {
+            showErrorBanner('page', event.error || new Error(event.message));
+        });
+
+        window.addEventListener('unhandledrejection', event => {
+            showErrorBanner('page', event.reason);
+        });
+
+        function requireElement(id) {
+            const element = document.getElementById(id);
+            if (!element) {
+                throw new Error(`Missing required element #${id}`);
+            }
+            return element;
+        }
+
         const skills = [
             { skill: 'AI Prompt Engineering', level: 92 },
             { skill: 'Content Writing & Copywriting', level: 90 },
@@ -383,33 +435,36 @@
             { icon: 'ti-map-pin', label: 'Location', value: 'Vadodara, Gujarat' }
         ];
 
+        const categoryOrder = ['all', 'prompt', 'content'];
+
         let selectedCategory = 'all';
 
         function showSection(sectionId) {
-            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
+            try {
+                // Resolve the target before mutating anything, so an unknown id
+                // cannot leave the page with every section hidden.
+                const target = requireElement(sectionId);
+                const navButton = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
+                if (!navButton) {
+                    throw new Error(`Missing nav button for section "${sectionId}"`);
+                }
 
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            
-            const sectionMap = {
-                'home': 0,
-                'about': 1,
-                'work': 2,
-                'contact': 3
-            };
-            
-            const buttons = document.querySelectorAll('.nav-btn');
-            if (sectionMap[sectionId] !== undefined) {
-                buttons[sectionMap[sectionId]].classList.add('active');
+                document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+                target.classList.add('active');
+
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                navButton.classList.add('active');
+
+                if (sectionId === 'about') renderSkills();
+                if (sectionId === 'work') renderProjects();
+                if (sectionId === 'contact') renderContact();
+            } catch (error) {
+                showErrorBanner(`"${sectionId}" section`, error);
             }
-
-            if (sectionId === 'about') renderSkills();
-            if (sectionId === 'work') renderProjects();
-            if (sectionId === 'contact') renderContact();
         }
 
         function renderSkills() {
-            const container = document.getElementById('skills-container');
+            const container = requireElement('skills-container');
             container.innerHTML = skills.map(item => `
                 <div class="skill-item">
                     <div class="skill-header">
@@ -424,8 +479,8 @@
         }
 
         function renderProjects() {
-            const categories = document.getElementById('categories');
-            categories.innerHTML = ['all', 'prompt', 'content'].map(cat => `
+            const categories = requireElement('categories');
+            categories.innerHTML = categoryOrder.map(cat => `
                 <button class="category-btn ${cat === 'all' ? 'active' : ''}" onclick="filterProjects('${cat}')">
                     ${cat === 'all' ? 'All' : cat === 'prompt' ? 'Prompts' : 'Content'}
                 </button>
@@ -435,18 +490,30 @@
         }
 
         function filterProjects(category) {
-            selectedCategory = category;
-            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-            
-            const buttons = document.querySelectorAll('.category-btn');
-            const categoryMap = ['all', 'prompt', 'content'];
-            const index = categoryMap.indexOf(category);
-            if (index !== -1) {
-                buttons[index].classList.add('active');
+            try {
+                applyProjectFilter(category);
+            } catch (error) {
+                showErrorBanner('project list', error);
+            }
+        }
+
+        function applyProjectFilter(category) {
+            const index = categoryOrder.indexOf(category);
+            if (index === -1) {
+                throw new Error(`Unknown project category "${category}"`);
             }
 
+            const buttons = document.querySelectorAll('.category-btn');
+            if (buttons.length !== categoryOrder.length) {
+                throw new Error(`Expected ${categoryOrder.length} category buttons, found ${buttons.length}`);
+            }
+
+            selectedCategory = category;
+            buttons.forEach(btn => btn.classList.remove('active'));
+            buttons[index].classList.add('active');
+
             const filtered = category === 'all' ? projects : projects.filter(p => p.category === category);
-            const grid = document.getElementById('projects-grid');
+            const grid = requireElement('projects-grid');
             grid.innerHTML = filtered.map(project => `
                 <div class="project-card">
                     <div class="project-emoji">${project.image}</div>
@@ -457,8 +524,20 @@
             `).join('');
         }
 
+        function openMailClient() {
+            try {
+                const email = contacts.find(item => item.label === 'Email');
+                if (!email) {
+                    throw new Error('No email address configured in contacts');
+                }
+                window.location.href = `mailto:${email.value}`;
+            } catch (error) {
+                showErrorBanner('contact action', error);
+            }
+        }
+
         function renderContact() {
-            const container = document.getElementById('contact-items');
+            const container = requireElement('contact-items');
             container.innerHTML = contacts.map(item => `
                 <div class="contact-item">
                     <i class="ti ${item.icon} contact-icon"></i>
