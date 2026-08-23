@@ -7,14 +7,7 @@ export const skills = [
     { skill: 'Creative Direction', level: 86 },
 ];
 
-export const projects = [
-    { id: 1, title: 'AI Video Prompt Suite', category: 'prompt', description: 'Created detailed prompts for Runway, Pika Labs, and Kling AI for cinematic video generation', image: '🎬' },
-    { id: 2, title: 'SaaS Marketing Campaign', category: 'content', description: 'Crafted SEO-optimized landing page copy and email sequences for B2B startup', image: '📧' },
-    { id: 3, title: 'Animated Explainer Prompts', category: 'prompt', description: 'Designed visual narrative prompts for AI animation tools producing 3D motion content', image: '✨' },
-    { id: 4, title: 'E-commerce Product Copy', category: 'content', description: 'Wrote compelling product descriptions and CTAs that increased conversion rates by 45%', image: '🛍️' },
-    { id: 5, title: 'AI Image Prompt Collection', category: 'prompt', description: 'Engineered 200+ prompts for text-to-image generation with detailed scene planning', image: '🎨' },
-    { id: 6, title: 'Blog Content Series', category: 'content', description: 'Created 30+ SEO-optimized blog posts covering AI tools, prompt engineering, and digital trends', image: '📝' },
-];
+export const projects = [];
 
 export const contacts = [
     { icon: 'ti-mail', label: 'Email', value: 'anirudhsingh795222@gmail.com' },

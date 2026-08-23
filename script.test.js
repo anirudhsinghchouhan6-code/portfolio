@@ -42,12 +42,7 @@ describe('data', () => {
       expect(s.level).toBeLessThanOrEqual(100);
     });
 
-    expect(projects.length).toBe(6);
-    projects.forEach(p => {
-      expect(['prompt', 'content']).toContain(p.category);
-      expect(p.title).toBeTruthy();
-      expect(p.description).toBeTruthy();
-    });
+    expect(projects).toEqual([]);
 
     expect(contacts.map(c => c.label)).toEqual(['Email', 'Phone', 'Location']);
   });
