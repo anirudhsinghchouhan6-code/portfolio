@@ -3,8 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Anirudh Singh Chauhan - AI Prompt Writer & Content Creator</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css"
+          integrity="sha384-8zE3cHqgn3iJlsilASXr1IcXFP7TnplbXZSbvKuaUYjPUpcK7QhlyLE/cY7lIBTp"
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
     <style>
         * {
             margin: 0;
@@ -385,6 +391,16 @@
 
         let selectedCategory = 'all';
 
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[ch]);
+        }
+
         function showSection(sectionId) {
             document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
@@ -413,11 +429,11 @@
             container.innerHTML = skills.map(item => `
                 <div class="skill-item">
                     <div class="skill-header">
-                        <span>${item.skill}</span>
-                        <span>${item.level}%</span>
+                        <span>${escapeHtml(item.skill)}</span>
+                        <span>${Number(item.level)}%</span>
                     </div>
                     <div class="skill-bar">
-                        <div class="skill-fill" style="width: ${item.level}%"></div>
+                        <div class="skill-fill" style="width: ${Number(item.level)}%"></div>
                     </div>
                 </div>
             `).join('');
@@ -449,9 +465,9 @@
             const grid = document.getElementById('projects-grid');
             grid.innerHTML = filtered.map(project => `
                 <div class="project-card">
-                    <div class="project-emoji">${project.image}</div>
-                    <h4 class="project-title">${project.title}</h4>
-                    <p class="project-desc">${project.description}</p>
+                    <div class="project-emoji">${escapeHtml(project.image)}</div>
+                    <h4 class="project-title">${escapeHtml(project.title)}</h4>
+                    <p class="project-desc">${escapeHtml(project.description)}</p>
                     <span class="project-badge">${project.category === 'prompt' ? 'Prompt Writing' : 'Content Writing'}</span>
                 </div>
             `).join('');
@@ -461,10 +477,10 @@
             const container = document.getElementById('contact-items');
             container.innerHTML = contacts.map(item => `
                 <div class="contact-item">
-                    <i class="ti ${item.icon} contact-icon"></i>
+                    <i class="ti ${escapeHtml(item.icon)} contact-icon"></i>
                     <div class="contact-info">
-                        <p class="contact-label">${item.label}</p>
-                        <p class="contact-value">${item.value}</p>
+                        <p class="contact-label">${escapeHtml(item.label)}</p>
+                        <p class="contact-value">${escapeHtml(item.value)}</p>
                     </div>
                 </div>
             `).join('');
